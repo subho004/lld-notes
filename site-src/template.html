@@ -597,6 +597,11 @@ function pageHome() {
       '"><div class="top"><span class="badge">&#8599;</span><h3>Protocol Explorer</h3></div>' +
       '<div class="pat">Separate sub page</div><p>Interactive lessons on how the internet works, with every packet decoded byte by byte (HTTP, TCP, DNS, TLS and more).</p></a>';
   }
+  if (D.secrets) {
+    h += '<a class="card explorer cardlink" href="' + D.secrets.href +
+      '"><div class="top"><span class="badge">&#8599;</span><h3>Well-Kept Secrets</h3></div>' +
+      '<div class="pat">Separate sub page</div><p>A visual explainer of how the world\u2019s systems are kept secure and what could break them: from secret codes to HTTPS, Bitcoin, AI and quantum computers.</p></a>';
+  }
   h += '</div>';
   root.innerHTML = h;
   setMain(root, null);

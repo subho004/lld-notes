@@ -6,7 +6,7 @@ Usage (from anywhere):  python3 site-src/build_site.py
 Reads every chapter folder (README, revision notes, Java/Python/C++ sources),
 the notes/ folder and embeds everything as JSON inside template.html, so the
 resulting index.html works from file:// or any static host. The protocol-explorer
-folder is NOT embedded; it is linked as its own sub page.
+and well-kept-secrets folders are NOT embedded; each is linked as its own sub page.
 """
 import json
 import re
@@ -125,6 +125,7 @@ SKIP_FILES = {".DS_Store", "skills-lock.json"}
 COLLAPSE = {
     "head_first_markdown": "book page files (not published on the site)",
     "protocol-explorer": "separate sub page (own index.html)",
+    "well-kept-secrets": "separate sub page (own index.html)",
 }
 
 
@@ -155,8 +156,8 @@ def build_tree(chapters, guides):
                 if e.name in COLLAPSE and d == ROOT:
                     count = sum(1 for _ in e.rglob("*") if _.is_file())
                     node = {"n": e.name, "t": "d", "note": f"{count} files, {COLLAPSE[e.name]}", "k": []}
-                    if e.name == "protocol-explorer":
-                        node["h"] = "protocol-explorer/index.html"
+                    if e.name in ("protocol-explorer", "well-kept-secrets"):
+                        node["h"] = f"{e.name}/index.html"
                     out.append(node)
                 else:
                     out.append({"n": e.name, "t": "d", "k": walk(e)})
@@ -183,6 +184,8 @@ def main():
         "pdf": {"title": "OOP in C++ (PDF)", "href": "notes/OOP_C++.pdf"} if (ROOT / "notes/OOP_C++.pdf").exists() else None,
         "explorer": {"title": "Protocol Explorer", "href": "protocol-explorer/index.html"}
         if (ROOT / "protocol-explorer/index.html").exists() else None,
+        "secrets": {"title": "Well-Kept Secrets", "href": "well-kept-secrets/index.html"}
+        if (ROOT / "well-kept-secrets/index.html").exists() else None,
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     # keep the JSON safe inside a <script> element
