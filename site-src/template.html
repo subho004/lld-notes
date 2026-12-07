@@ -517,10 +517,12 @@ function renderNav(route) {
       h += '<a class="item' + (guide === g.id ? ' on' : '') + '" href="#/guide/' + g.id + '">' + esc(g.title) + '</a>';
     });
   });
-  if (D.pdf || D.explorer) h += '<h5>More</h5>';
+  if (D.pdf || D.explorer || D.secrets) h += '<h5>More</h5>';
   if (D.pdf) h += '<a class="item" href="' + encodeURI(D.pdf.href) + '" target="_blank" rel="noopener">' + esc(D.pdf.title) +
     '<span class="ext">PDF</span></a>';
   if (D.explorer) h += '<a class="item" href="' + D.explorer.href + '">' + esc(D.explorer.title) +
+    '<span class="ext">&#8599;</span></a>';
+  if (D.secrets) h += '<a class="item" href="' + D.secrets.href + '">' + esc(D.secrets.title) +
     '<span class="ext">&#8599;</span></a>';
   $('#nav').innerHTML = h;
 }
