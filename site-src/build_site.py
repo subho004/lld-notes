@@ -5,8 +5,8 @@ Usage (from anywhere):  python3 site-src/build_site.py
 
 Reads every chapter folder (README, revision notes, Java/Python/C++ sources),
 the notes/ folder and embeds everything as JSON inside template.html, so the
-resulting index.html works from file:// or any static host. The protocol-explorer
-and well-kept-secrets folders are NOT embedded; each is linked as its own sub page.
+resulting index.html works from file:// or any static host. The protocol-explorer,
+well-kept-secrets and os-visualized folders are NOT embedded; each is linked as its own sub page.
 """
 import json
 import re
@@ -126,6 +126,7 @@ COLLAPSE = {
     "head_first_markdown": "book page files (not published on the site)",
     "protocol-explorer": "separate sub page (own index.html)",
     "well-kept-secrets": "separate sub page (own index.html)",
+    "os-visualized": "separate sub page (own index.html)",
 }
 
 
@@ -156,7 +157,7 @@ def build_tree(chapters, guides):
                 if e.name in COLLAPSE and d == ROOT:
                     count = sum(1 for _ in e.rglob("*") if _.is_file())
                     node = {"n": e.name, "t": "d", "note": f"{count} files, {COLLAPSE[e.name]}", "k": []}
-                    if e.name in ("protocol-explorer", "well-kept-secrets"):
+                    if e.name in ("protocol-explorer", "well-kept-secrets", "os-visualized"):
                         node["h"] = f"{e.name}/index.html"
                     out.append(node)
                 else:
@@ -186,6 +187,8 @@ def main():
         if (ROOT / "protocol-explorer/index.html").exists() else None,
         "secrets": {"title": "Well-Kept Secrets", "href": "well-kept-secrets/index.html"}
         if (ROOT / "well-kept-secrets/index.html").exists() else None,
+        "os": {"title": "OS Visualized", "href": "os-visualized/index.html"}
+        if (ROOT / "os-visualized/index.html").exists() else None,
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     # keep the JSON safe inside a <script> element

@@ -4,7 +4,7 @@ Every chapter of *Head First Design Patterns* implemented in three languages. Th
 
 ## Website
 
-`index.html` is the whole repo as a browsable site: rendered notes, the three language versions of every example, the interview Q&A, search, and a file browser. `protocol-explorer/` and `well-kept-secrets/` are linked as separate sub pages (vendored static builds of open-source learning sites, served with `python3 <folder>/serve.py`).
+`index.html` is the whole repo as a browsable site: rendered notes, the three language versions of every example, the interview Q&A, search, and a file browser. `protocol-explorer/`, `well-kept-secrets/` and `os-visualized/` are linked as separate sub pages (vendored static builds of learning sites, served with `python3 <folder>/serve.py`).
 
 - **Open it:** serve the folder (`python3 -m http.server`) and visit `http://localhost:8000/`, or deploy the repo root with GitHub Pages (`.nojekyll` is included).
 - **Regenerate after editing any note or code:** `python3 site-src/build_site.py`. The page embeds the content, so it must be rebuilt for changes to show.

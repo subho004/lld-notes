@@ -517,12 +517,14 @@ function renderNav(route) {
       h += '<a class="item' + (guide === g.id ? ' on' : '') + '" href="#/guide/' + g.id + '">' + esc(g.title) + '</a>';
     });
   });
-  if (D.pdf || D.explorer || D.secrets) h += '<h5>More</h5>';
+  if (D.pdf || D.explorer || D.secrets || D.os) h += '<h5>More</h5>';
   if (D.pdf) h += '<a class="item" href="' + encodeURI(D.pdf.href) + '" target="_blank" rel="noopener">' + esc(D.pdf.title) +
     '<span class="ext">PDF</span></a>';
   if (D.explorer) h += '<a class="item" href="' + D.explorer.href + '">' + esc(D.explorer.title) +
     '<span class="ext">&#8599;</span></a>';
   if (D.secrets) h += '<a class="item" href="' + D.secrets.href + '">' + esc(D.secrets.title) +
+    '<span class="ext">&#8599;</span></a>';
+  if (D.os) h += '<a class="item" href="' + D.os.href + '">' + esc(D.os.title) +
     '<span class="ext">&#8599;</span></a>';
   $('#nav').innerHTML = h;
 }
@@ -603,6 +605,11 @@ function pageHome() {
     h += '<a class="card explorer cardlink" href="' + D.secrets.href +
       '"><div class="top"><span class="badge">&#8599;</span><h3>Well-Kept Secrets</h3></div>' +
       '<div class="pat">Separate sub page</div><p>A visual explainer of how the world\u2019s systems are kept secure and what could break them: from secret codes to HTTPS, Bitcoin, AI and quantum computers.</p></a>';
+  }
+  if (D.os) {
+    h += '<a class="card explorer cardlink" href="' + D.os.href +
+      '"><div class="top"><span class="badge">&#8599;</span><h3>OS Visualized</h3></div>' +
+      '<div class="pat">Separate sub page</div><p>Animated lessons on how operating systems work: processes, scheduling, synchronization, memory, file systems, security and virtualization.</p></a>';
   }
   h += '</div>';
   root.innerHTML = h;
