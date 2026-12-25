@@ -6,7 +6,7 @@ Usage (from anywhere):  python3 site-src/build_site.py
 Reads every chapter folder (README, revision notes, Java/Python/C++ sources),
 the notes/ folder and embeds everything as JSON inside template.html, so the
 resulting index.html works from file:// or any static host. The protocol-explorer,
-well-kept-secrets and os-visualized folders are NOT embedded; each is linked as its own sub page.
+well-kept-secrets, os-visualized, cs-lab and dsa-lab folders are NOT embedded; each is linked as its own sub page.
 """
 import json
 import re
@@ -127,6 +127,8 @@ COLLAPSE = {
     "protocol-explorer": "separate sub page (own index.html)",
     "well-kept-secrets": "separate sub page (own index.html)",
     "os-visualized": "separate sub page (own index.html)",
+    "cs-lab": "separate sub page (own index.html)",
+    "dsa-lab": "separate sub page (own index.html)",
 }
 
 
@@ -157,7 +159,7 @@ def build_tree(chapters, guides):
                 if e.name in COLLAPSE and d == ROOT:
                     count = sum(1 for _ in e.rglob("*") if _.is_file())
                     node = {"n": e.name, "t": "d", "note": f"{count} files, {COLLAPSE[e.name]}", "k": []}
-                    if e.name in ("protocol-explorer", "well-kept-secrets", "os-visualized"):
+                    if e.name in ("protocol-explorer", "well-kept-secrets", "os-visualized", "cs-lab", "dsa-lab"):
                         node["h"] = f"{e.name}/index.html"
                     out.append(node)
                 else:
@@ -189,6 +191,10 @@ def main():
         if (ROOT / "well-kept-secrets/index.html").exists() else None,
         "os": {"title": "OS Visualized", "href": "os-visualized/index.html"}
         if (ROOT / "os-visualized/index.html").exists() else None,
+        "cslab": {"title": "CS Lab", "href": "cs-lab/index.html"}
+        if (ROOT / "cs-lab/index.html").exists() else None,
+        "dsalab": {"title": "DSA Lab", "href": "dsa-lab/index.html"}
+        if (ROOT / "dsa-lab/index.html").exists() else None,
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     # keep the JSON safe inside a <script> element
